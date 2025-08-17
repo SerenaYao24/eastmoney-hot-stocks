@@ -1,58 +1,68 @@
-# 东方财富网个股人气榜爬虫
+# 热门股票爬虫项目
 
-这是一个用于抓取东方财富网个股人气榜前十名的爬虫工具。
-
-## 功能特点
-
-- 使用Selenium自动化获取东方财富网个股人气榜数据
-- 无头模式运行，不会弹出浏览器窗口
-- 提取并展示人气榜前十名股票
+这个项目用于爬取东方财富网站的热门股票前 30 名数据，并进行分析。
 
 ## 环境要求
 
-- Python 3.6+
-- Selenium
-- Chrome浏览器
-- ChromeDriver (与Chrome浏览器版本匹配)
+- Python 3.12
+- 依赖包：selenium, pandas, matplotlib
 
-## 使用方法
+## 使用说明
+
+### 1. 检查环境
+
+运行以下命令检查 Python 版本和依赖项：
 
 ```bash
-python eastmoney_hot_stocks_crawler.py
+python check_env.py
 ```
 
-## 输出示例
+### 2. 安装依赖
 
-```
-开始获取东方财富网个股人气榜...
-正在访问: http://guba.eastmoney.com/rank/
-页面加载中...
-提取到股票: 卧龙电驱
-提取到股票: 金田股份
-提取到股票: 金发科技
-提取到股票: 中国神华
-提取到股票: 东方财富
-提取到股票: 飞龙股份
-提取到股票: 天风证券
-提取到股票: 英维克
-提取到股票: 华胜天成
-提取到股票: 长城证券
-浏览器已关闭
+如果缺少依赖项，运行以下命令安装：
 
-东方财富网个股人气前十排名:
-1. 卧龙电驱
-2. 金田股份
-3. 金发科技
-4. 中国神华
-5. 东方财富
-6. 飞龙股份
-7. 天风证券
-8. 英维克
-9. 华胜天成
-10. 长城证券
+```bash
+pip install selenium pandas matplotlib
 ```
+
+### 3. 启动爬虫
+
+运行以下命令启动爬虫（每小时自动爬取一次数据）：
+
+```bash
+./start_crawler.sh
+```
+
+### 4. 停止爬虫
+
+运行以下命令停止爬虫：
+
+```bash
+./stop_crawler.sh
+```
+
+### 5. 分析数据
+
+运行以下命令分析已爬取的数据：
+
+```bash
+python analyze_hot_stocks.py
+```
+
+## 文件说明
+
+- `check_env.py`: 检查 Python 版本和依赖项
+- `setup_env.sh`: 安装依赖项
+- `start_crawler.sh`: 启动爬虫
+- `stop_crawler.sh`: 停止爬虫
+- `hourly_crawler.py`: 每小时自动爬取数据的脚本
+- `eastmoney_hot_stocks_crawler.py`: 东方财富网站爬虫核心代码
+- `analyze_hot_stocks.py`: 数据分析脚本
+- `hot_stocks_history.csv`: 爬取的历史数据
+- `logs/`: 爬虫日志目录
 
 ## 注意事项
 
-- 需要在代码中配置正确的Chrome和ChromeDriver路径
-- 网站结构可能会变化，如遇到抓取失败，请检查选择器是否需要更新
+- 本项目使用 Python 3.12 运行
+- 确保 Chrome 浏览器和 ChromeDriver 已正确安装
+- 爬虫运行日志保存在 logs 目录下
